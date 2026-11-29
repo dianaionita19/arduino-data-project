@@ -13,6 +13,9 @@ Tier 2
 - 1x DHT11 (Temperature & Humidity)
 - 1x Buzzer
 - 1x Breadboard & Jumper Wires
+- 1x Joystick
+
+
 
 ## Live Statistics & Features
 - **Focus Time & Average Session Length**: Tracks how long the user stays at the desk.
