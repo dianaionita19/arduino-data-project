@@ -14,6 +14,7 @@ Tier 2
 - 1x Buzzer
 - 1x Breadboard & Jumper Wires
 - 1x Joystick
+- 1x LED
 
 
 
