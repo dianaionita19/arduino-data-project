@@ -30,3 +30,9 @@ Tier 2
 3.Install the required Node-RED dashboard nodes
 4.Set the correct COM port in the Node-RED serial node
 5.Open the Node-RED dashboard in your browser
+
+## Process & Reflection
+- **Plan vs. Reality:** I built DeskMate on an Arduino Uno connected via USB serial (`COM6`, `9600` baud) to a Node-RED dashboard with live telemetry, rolling averages and trend/threshold statistics, two-way serial controls, and a 25-minute Pomodoro timer. Keeping the hardware pipeline stable over USB serial worked reliably once the problematic sensor was removed.
+- **Biggest Problem & Fix:** The DHT11 sensor kept returning `nan` readings and risked making the system unstable right before submission. To keep DeskMate reliable, I removed DHT11 from the hardware setup and sketch and kept the working ultrasonic sensor, LDR, joystick, LED, and buzzer.
+- **What I Would Do Differently & Tools:** I would test each sensor module individually earlier in the build and commit smaller updates along the way. I used Arduino IDE, Node-RED (with serial and dashboard nodes), GitHub, and course materials.
+
