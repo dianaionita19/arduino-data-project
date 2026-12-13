@@ -1,1 +1,602 @@
-
+[
+    {
+        "id": "5edb52f769a99445",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "tab_deskmate",
+        "type": "tab",
+        "label": "DeskMate Flow",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "tab_live_view",
+        "type": "ui_tab",
+        "name": "Live Desk",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "tab_stats_settings",
+        "type": "ui_tab",
+        "name": "Stats & Controls",
+        "icon": "tune",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "grp_live",
+        "type": "ui_group",
+        "name": "Live Telemetry",
+        "tab": "tab_live_view",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_pomo",
+        "type": "ui_group",
+        "name": "Pomodoro & Controls",
+        "tab": "tab_live_view",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_stats",
+        "type": "ui_group",
+        "name": "Statistics & Thresholds",
+        "tab": "tab_stats_settings",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_controls",
+        "type": "ui_group",
+        "name": "Two-Way Controls",
+        "tab": "tab_stats_settings",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "5470581e12d053f0",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "serial_cfg_com6",
+        "type": "serial-port",
+        "serialport": "COM6",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    },
+    {
+        "id": "639896a6bcda61b5",
+        "type": "inject",
+        "z": "5edb52f769a99445",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 40,
+        "wires": [
+            [
+                "5be55ef7c2974ace"
+            ]
+        ]
+    },
+    {
+        "id": "5be55ef7c2974ace",
+        "type": "debug",
+        "z": "5edb52f769a99445",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 280,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "json_parse",
+        "type": "json",
+        "z": "5edb52f769a99445",
+        "name": "Parse JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 400,
+        "y": 240,
+        "wires": [
+            [
+                "stats_fn",
+                "status_card_fn"
+            ]
+        ]
+    },
+    {
+        "id": "stats_fn",
+        "type": "function",
+        "z": "5edb52f769a99445",
+        "name": "Live Stats & Rolling Avg",
+        "func": "let s = context.get('stats') || {\n    lightSamples: [],\n    distSamples: [],\n    lastLightAvg: null,\n    thresholdEvents: 0,\n    aboveThresh: false\n};\n\nif (msg.payload === 'RESET_STATS') {\n    s = {\n        lightSamples: [],\n        distSamples: [],\n        lastLightAvg: null,\n        thresholdEvents: 0,\n        aboveThresh: false\n    };\n    context.set('stats', s);\n    return [\n        { payload: 0 },\n        { payload: 'stable' },\n        { payload: 0 },\n        { payload: 0 }\n    ];\n}\n\nconst d = msg.payload;\nif (!d || typeof d.light !== 'number') {\n    return [null, null, null, null];\n}\n\nconst thresh = typeof d.thresh === 'number' ? d.thresh : 650;\nconst isBelow = d.light < thresh;\nif (isBelow && !s.aboveThresh) {\n    s.thresholdEvents += 1;\n}\ns.aboveThresh = isBelow;\n\ns.lightSamples.push(d.light);\nif (s.lightSamples.length > 10) s.lightSamples.shift();\n\nif (typeof d.dist === 'number' && d.dist > 0) {\n    s.distSamples.push(d.dist);\n    if (s.distSamples.length > 10) s.distSamples.shift();\n}\n\nconst avgLight = Math.round(s.lightSamples.reduce((a, b) => a + b, 0) / s.lightSamples.length);\nconst avgDist = s.distSamples.length\n    ? Number((s.distSamples.reduce((a, b) => a + b, 0) / s.distSamples.length).toFixed(1))\n    : 0;\n\nlet trend = 'stable';\nif (s.lastLightAvg !== null) {\n    if (avgLight - s.lastLightAvg > 12) trend = 'rising';\n    else if (s.lastLightAvg - avgLight > 12) trend = 'falling';\n}\ns.lastLightAvg = avgLight;\n\ncontext.set('stats', s);\n\nreturn [\n    { payload: avgLight },\n    { payload: trend },\n    { payload: s.thresholdEvents },\n    { payload: avgDist }\n];",
+        "outputs": 4,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 260,
+        "wires": [
+            [
+                "ui_avg_light"
+            ],
+            [
+                "ui_trend"
+            ],
+            [
+                "ui_events"
+            ],
+            [
+                "ui_avg_dist"
+            ]
+        ]
+    },
+    {
+        "id": "fmt_thresh",
+        "type": "function",
+        "z": "5edb52f769a99445",
+        "name": "Format THRESH cmd",
+        "func": "msg.payload = `THRESH:${msg.payload}\\n`;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 470,
+        "y": 410,
+        "wires": [
+            [
+                "serial_out_com6"
+            ]
+        ]
+    },
+    {
+        "id": "pomo_tick",
+        "type": "inject",
+        "z": "5edb52f769a99445",
+        "name": "1s tick",
+        "props": [
+            {
+                "p": "payload",
+                "v": "TICK",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "x": 240,
+        "y": 650,
+        "wires": [
+            [
+                "pomo_logic"
+            ]
+        ]
+    },
+    {
+        "id": "pomo_logic",
+        "type": "function",
+        "z": "5edb52f769a99445",
+        "name": "Pomodoro 25m Logic",
+        "func": "const DURATION_SEC = 25 * 60;\nlet st = context.get('pomo') || { running: false, remaining: DURATION_SEC };\n\nif (msg.payload === 'START') {\n    st.running = true;\n    if (st.remaining <= 0) st.remaining = DURATION_SEC;\n} else if (msg.payload === 'RESET') {\n    st.running = false;\n    st.remaining = DURATION_SEC;\n} else if (msg.payload === 'TICK' && st.running) {\n    if (st.remaining > 0) st.remaining -= 1;\n    if (st.remaining === 0) {\n        st.running = false;\n        context.set('pomo', st);\n        return [{ payload: '00:00 - Done!' }, { payload: 'BEEP\\n' }];\n    }\n}\n\ncontext.set('pomo', st);\nconst m = String(Math.floor(st.remaining / 60)).padStart(2, '0');\nconst s = String(st.remaining % 60).padStart(2, '0');\nreturn [{ payload: `${m}:${s} (${st.running ? 'Active' : 'Ready'})` }, null];",
+        "outputs": 2,
+        "noerr": 0,
+        "x": 500,
+        "y": 600,
+        "wires": [
+            [
+                "ui_pomo_text"
+            ],
+            [
+                "serial_out_com6"
+            ]
+        ]
+    },
+    {
+        "id": "status_card_fn",
+        "type": "function",
+        "z": "5edb52f769a99445",
+        "name": "Format Custom HTML Card",
+        "func": "const d = msg.payload;\nif (!d) return null;\nconst joyActive = (Math.abs((d.jx || 512) - 512) > 180) || (Math.abs((d.jy || 512) - 512) > 180) || (d.jbtn === 1);\nmsg.payload = `<div style=\"font-family:sans-serif;padding:12px;border-radius:10px;background:#16213e;color:#f1f5f9;border:1px solid #334155;\"><div style=\"font-weight:700;margin-bottom:6px;\">DeskMate Live Telemetry</div><div>Distance: <b>${d.dist} cm</b> | Light: <b>${d.light}</b> (Thresh: <b>${d.thresh}</b>)</div><div>Joystick: X=<b>${d.jx}</b>, Y=<b>${d.jy}</b>, Btn=<b>${d.jbtn}</b> (${joyActive ? 'MOVED/PRESSED' : 'IDLE'})</div></div>`;\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 610,
+        "y": 680,
+        "wires": [
+            [
+                "ui_custom_template"
+            ]
+        ]
+    },
+    {
+        "id": "reset_stats_btn",
+        "type": "ui_button",
+        "z": "5edb52f769a99445",
+        "name": "Reset Stats",
+        "group": "grp_stats",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset Statistics",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "icon": "",
+        "payload": "RESET_STATS",
+        "payloadType": "str",
+        "topic": "",
+        "x": 230,
+        "y": 320,
+        "wires": [
+            [
+                "stats_fn",
+                "serial_out_com6"
+            ]
+        ]
+    },
+    {
+        "id": "pomo_start_btn",
+        "type": "ui_button",
+        "z": "5edb52f769a99445",
+        "name": "Start Pomodoro",
+        "group": "grp_pomo",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Start Pomodoro (25m)",
+        "payload": "START",
+        "payloadType": "str",
+        "x": 250,
+        "y": 550,
+        "wires": [
+            [
+                "pomo_logic"
+            ]
+        ]
+    },
+    {
+        "id": "pomo_reset_btn",
+        "type": "ui_button",
+        "z": "5edb52f769a99445",
+        "name": "Reset Pomodoro",
+        "group": "grp_pomo",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset Pomodoro",
+        "payload": "RESET",
+        "payloadType": "str",
+        "x": 250,
+        "y": 600,
+        "wires": [
+            [
+                "pomo_logic"
+            ]
+        ]
+    },
+    {
+        "id": "led_switch",
+        "type": "ui_switch",
+        "z": "5edb52f769a99445",
+        "name": "Manual LED",
+        "label": "Force LED ON / AUTO",
+        "group": "grp_controls",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "decouple": "false",
+        "topic": "",
+        "onvalue": "LED:1\n",
+        "onvalueType": "str",
+        "offvalue": "LED:AUTO\n",
+        "offvalueType": "str",
+        "x": 250,
+        "y": 470,
+        "wires": [
+            [
+                "serial_out_com6"
+            ]
+        ]
+    },
+    {
+        "id": "thresh_slider",
+        "type": "ui_slider",
+        "z": "5edb52f769a99445",
+        "name": "Light Threshold",
+        "label": "Light Threshold (0-1023)",
+        "group": "grp_controls",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "",
+        "min": 0,
+        "max": 1023,
+        "step": 5,
+        "x": 250,
+        "y": 410,
+        "wires": [
+            [
+                "fmt_thresh"
+            ]
+        ]
+    },
+    {
+        "id": "ui_avg_light",
+        "type": "ui_text",
+        "z": "5edb52f769a99445",
+        "group": "grp_stats",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Avg Light",
+        "label": "Rolling Avg Light",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 850,
+        "y": 210,
+        "wires": []
+    },
+    {
+        "id": "ui_trend",
+        "type": "ui_text",
+        "z": "5edb52f769a99445",
+        "group": "grp_stats",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Light Trend",
+        "label": "Light Trend",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 850,
+        "y": 250,
+        "wires": []
+    },
+    {
+        "id": "ui_events",
+        "type": "ui_text",
+        "z": "5edb52f769a99445",
+        "group": "grp_stats",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Threshold Events",
+        "label": "Low-Light Events",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 850,
+        "y": 290,
+        "wires": []
+    },
+    {
+        "id": "ui_avg_dist",
+        "type": "ui_text",
+        "z": "5edb52f769a99445",
+        "group": "grp_stats",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "Avg Distance",
+        "label": "Avg Distance (cm)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 850,
+        "y": 330,
+        "wires": []
+    },
+    {
+        "id": "ui_pomo_text",
+        "type": "ui_text",
+        "z": "5edb52f769a99445",
+        "group": "grp_pomo",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Pomodoro Timer",
+        "label": "Pomodoro Timer",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 750,
+        "y": 570,
+        "wires": []
+    },
+    {
+        "id": "ui_custom_template",
+        "type": "ui_template",
+        "z": "5edb52f769a99445",
+        "group": "grp_live",
+        "name": "DeskMate Custom Card",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "x": 850,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "serial_in_com6",
+        "type": "serial in",
+        "z": "5edb52f769a99445",
+        "name": "Arduino IN COM6",
+        "serial": "serial_cfg_com6",
+        "x": 230,
+        "y": 240,
+        "wires": [
+            [
+                "json_parse"
+            ]
+        ]
+    },
+    {
+        "id": "serial_out_com6",
+        "type": "serial out",
+        "z": "5edb52f769a99445",
+        "name": "Arduino OUT COM6",
+        "serial": "serial_cfg_com6",
+        "x": 850,
+        "y": 430,
+        "wires": []
+    },
+    {
+        "id": "d1f208b26dabf13f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-serialport": "2.1.1"
+        }
+    }
+]
