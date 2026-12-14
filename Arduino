@@ -7,14 +7,24 @@
 #define LED_PIN 8
 #define BUZZER_PIN 6
 
-int lightThreshold = 650;
+const int DEFAULT_LIGHT_THRESHOLD = 650;
 const float ALERT_DISTANCE_CM = 15.0;
+const float MAX_VALID_DISTANCE_CM = 200.0;
+const unsigned long ECHO_TIMEOUT_US = 30000;
 const unsigned long ALERT_COOLDOWN_MS = 2500;
+const unsigned long DEBOUNCE_MS = 200;
+const unsigned long LOOP_DELAY_MS = 350;
+
+int lightThreshold = DEFAULT_LIGHT_THRESHOLD;
 
 bool manualLedOverride = false;
 bool manualLedState = false;
+bool ledOutputState = false;
+bool alertEnabled = true;
+
 int lastJoyBtn = 0;
 unsigned long lastBeepMs = 0;
+unsigned long lastBtnToggleMs = 0;
 
 void setup() {
   Serial.begin(9600);
@@ -23,9 +33,11 @@ void setup() {
   pinMode(JOY_SW_PIN, INPUT_PULLUP);
   pinMode(LED_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
+
+  digitalWrite(TRIG_PIN, LOW);
+  digitalWrite(LED_PIN, LOW);
 }
 
-// Citeste distanta in cm de la senzorul Ultrasonic
 float readDistanceCm() {
   digitalWrite(TRIG_PIN, LOW);
   delayMicroseconds(2);
@@ -33,77 +45,84 @@ float readDistanceCm() {
   delayMicroseconds(10);
   digitalWrite(TRIG_PIN, LOW);
 
-  long duration = pulseIn(ECHO_PIN, HIGH, 30000);
-  if (duration == 0) {
+  long duration = pulseIn(ECHO_PIN, HIGH, ECHO_TIMEOUT_US);
+  if (duration <= 0) {
     return -1.0;
   }
-  return duration * 0.034 / 2.0;
+
+  float distanceCm = (duration * 0.0343f) / 2.0f;
+  if (distanceCm <= 0.0f || distanceCm > MAX_VALID_DISTANCE_CM) {
+    return -1.0;
+  }
+
+  return distanceCm;
 }
 
-// Citeste nivelul de lumina (0..1023)
 int readLightLevel() {
   return analogRead(LDR_PIN);
 }
 
-// Citeste axa X a joystick-ului (0..1023)
 int readJoyX() {
   return analogRead(JOY_X_PIN);
 }
 
-// Citeste axa Y a joystick-ului (0..1023)
 int readJoyY() {
   return analogRead(JOY_Y_PIN);
 }
 
-// Citeste butonul joystick-ului (1 = apasat, 0 = liber)
 int readJoyButton() {
   return digitalRead(JOY_SW_PIN) == LOW ? 1 : 0;
 }
 
-// Controleaza LED-ul automat pe baza pragului sau manual din Node-RED
 void updateLed(int lightValue) {
   if (manualLedOverride) {
-    digitalWrite(LED_PIN, manualLedState ? HIGH : LOW);
-    return;
-  }
-
-  if (lightValue < lightThreshold) {
-    digitalWrite(LED_PIN, HIGH);
+    ledOutputState = manualLedState;
   } else {
-    digitalWrite(LED_PIN, LOW);
+    ledOutputState = (lightValue < lightThreshold);
   }
+  digitalWrite(LED_PIN, ledOutputState ? HIGH : LOW);
 }
 
-// Alerta sonora scurta pe buzzer pasiv (fara delay lung care sa blocheze loop-ul)
-void playAlertBeep() {
-  unsigned long now = millis();
-  if (now - lastBeepMs < ALERT_COOLDOWN_MS) {
+void handleProximityAlert(float distance) {
+  if (!alertEnabled || distance < 0.0f) {
     return;
   }
-  lastBeepMs = now;
 
-  tone(BUZZER_PIN, 550, 90);
+  if (distance < ALERT_DISTANCE_CM) {
+    unsigned long now = millis();
+    if (now - lastBeepMs >= ALERT_COOLDOWN_MS) {
+      lastBeepMs = now;
+      tone(BUZZER_PIN, 550, 80);
+    }
+  }
 }
 
-// Proceseaza comenzile primite din Node-RED pe Serial
+void handleJoystickButton(int joyBtn) {
+  unsigned long now = millis();
+  if (joyBtn == 1 && lastJoyBtn == 0 && (now - lastBtnToggleMs > DEBOUNCE_MS)) {
+    alertEnabled = !alertEnabled;
+    lastBtnToggleMs = now;
+  }
+  lastJoyBtn = joyBtn;
+}
+
 void handleSerialCommands() {
   while (Serial.available() > 0) {
     String cmd = Serial.readStringUntil('\n');
     cmd.trim();
 
     if (cmd == "BEEP") {
-      tone(BUZZER_PIN, 550, 120);
+      tone(BUZZER_PIN, 550, 100);
     } else if (cmd == "LED:1") {
       manualLedOverride = true;
       manualLedState = true;
-      digitalWrite(LED_PIN, HIGH);
     } else if (cmd == "LED:0") {
       manualLedOverride = true;
       manualLedState = false;
-      digitalWrite(LED_PIN, LOW);
     } else if (cmd == "LED:AUTO" || cmd == "RESET") {
       manualLedOverride = false;
-      lightThreshold = 650;
+      lightThreshold = DEFAULT_LIGHT_THRESHOLD;
+      alertEnabled = true;
     } else if (cmd.startsWith("THRESH:")) {
       int newThresh = cmd.substring(7).toInt();
       if (newThresh >= 0 && newThresh <= 1023) {
@@ -113,7 +132,6 @@ void handleSerialCommands() {
   }
 }
 
-// Trimite o linie JSON curata catre Node-RED
 void sendTelemetry(float distance, int light, int joyX, int joyY, int joyBtn) {
   Serial.print("{\"dist\":");
   Serial.print(distance, 1);
@@ -125,8 +143,10 @@ void sendTelemetry(float distance, int light, int joyX, int joyY, int joyBtn) {
   Serial.print(joyY);
   Serial.print(",\"jbtn\":");
   Serial.print(joyBtn);
-  Serial.print(",\"thresh\":");
-  Serial.print(lightThreshold);
+  Serial.print(",\"led\":");
+  Serial.print(ledOutputState ? 1 : 0);
+  Serial.print(",\"alert\":");
+  Serial.print(alertEnabled ? 1 : 0);
   Serial.println("}");
 }
 
@@ -139,19 +159,10 @@ void loop() {
   int joyY = readJoyY();
   int joyBtn = readJoyButton();
 
-  // Apasarea butonului joystick-ului revine la modul automat pe LED si da un bip scurt
-  if (joyBtn == 1 && lastJoyBtn == 0) {
-    manualLedOverride = false;
-    tone(BUZZER_PIN, 550, 80);
-  }
-  lastJoyBtn = joyBtn;
-
+  handleJoystickButton(joyBtn);
   updateLed(light);
-
-  if (distance > 0 && distance < ALERT_DISTANCE_CM) {
-    playAlertBeep();
-  }
+  handleProximityAlert(distance);
 
   sendTelemetry(distance, light, joyX, joyY, joyBtn);
-  delay(350);
+  delay(LOOP_DELAY_MS);
 }
